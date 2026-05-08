@@ -1,0 +1,32 @@
+#################################################################################
+# Global Variables
+#################################################################################
+aws_region: "us-east-1"
+environment: "dev"
+tags:
+  Project: "Azodha"
+  ManagedBy: "Terraform"
+  Owner: "Akshay Durgade"
+  GitRepo: "https://github.com/AkshayDurgade/Azodha.git"
+  GitBranch: "main"
+
+#################################################################################
+# VPC
+#################################################################################
+vpc:
+  cidr_block: "10.0.0.0/16"
+  instance_tenancy: "default"
+  use_ipam_pool: false
+  enable_ipv6: false
+  enable_dns_support: true
+  enable_dns_hostnames: true
+  enable_network_address_usage_metrics: false
+  assign_generated_ipv6_cidr_block: false
+  vpc_tags:
+    NetworkType: "Shared"
+  # Optional values (commented out by default)
+  # ipv4_ipam_pool_id: null
+  # ipv4_netmask_length: null
+  # ipv6_cidr_block_network_border_group: null
+
+
