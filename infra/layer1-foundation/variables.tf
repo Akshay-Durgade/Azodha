@@ -70,10 +70,10 @@ variable "assign_generated_ipv6_cidr_block" {
   default = false
 }
 
-variable "environment" {
-  type        = string
-  description = "Environment name to be appended in the resource name"
-}
+# variable "environment" {
+#   type        = string
+#   description = "Environment name to be appended in the resource name"
+# }
 
 variable "tags" {
   description = "A map of tags to assign to the VPC."
