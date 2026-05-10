@@ -86,3 +86,19 @@ variable "vpc_tags" {
   type        = map(string)
   default = {}
 }
+
+######################################
+# VPC secondary CIDR blocks
+######################################
+
+variable "vpc_id" {
+  type = string
+  description = "The ID of the VPC."
+  default = null
+}
+
+variable "secondary_cidr_block" {
+  type = list(string)
+  description = "The secondary CIDR block for the VPC."
+  default = ["172.20.0.0/16"]
+}

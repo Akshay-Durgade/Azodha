@@ -16,5 +16,7 @@ module "vpc" {
   enable_network_address_usage_metrics  = try(local.config.vpc.enable_network_address_usage_metrics, false)
   enable_dns_hostnames                  = try(local.config.vpc.enable_dns_hostnames, true)
   assign_generated_ipv6_cidr_block      = try(local.config.vpc.assign_generated_ipv6_cidr_block, false)
+  secondary_cidr_block                  = try(local.config.vpc.secondary_cidr_block, [])
+
   tags                                  = try(local.config.tags, {})
 }

@@ -17,3 +17,7 @@ output "vpc_ipv6_cidr_block" {
 output "vpc_owner_id" {
   value = try(module.vpc.vpc_owner_id, "No Owner ID configured")
 }
+
+output "secondary_cidr_block" {
+  value = [for s in try(module.vpc.secondary_cidr_block, []) : s]
+}

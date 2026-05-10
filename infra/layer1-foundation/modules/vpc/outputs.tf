@@ -17,3 +17,7 @@ output "vpc_ipv6_cidr_block" {
 output "vpc_owner_id" {
   value = aws_vpc.vpc.owner_id
 }
+
+output "secondary_cidr_block" {
+  value = [for s in aws_vpc_ipv4_cidr_block_association.secondary_cidr : s]
+}

@@ -80,3 +80,33 @@ variable "vpc_tags" {
   type        = map(string)
   default = {}
 }
+
+######################################
+# VPC secondary CIDR blocks
+######################################
+
+variable "vpc_id" {
+  type = string
+  description = "The ID of the VPC."
+  default = null
+}
+
+variable "secondary_cidr_block" {
+  type = list(string)
+  description = "The secondary CIDR block for the VPC."
+  default = ["172.20.0.0/16"]
+}
+######################################
+# Public Subnetss
+######################################
+variable "public_subnets" {
+  type = list(string)
+  description = "The public subnets for the VPC."
+  default = ["172.20.0.0/16"]
+}
+
+variable "public_subnet_assign_ipv6_address_on_creation" {
+  type = bool
+  description = "Assign IPv6 address on creation for the public subnets."
+  default = false
+}

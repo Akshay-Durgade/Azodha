@@ -20,4 +20,33 @@ resource "aws_vpc" "vpc" {
   })
 }
 
+#############################################################################################################
+# VPC IPv4 CIDR Block Association
+# https://registry.terraform.io/providers/hashicorp/aws/6.44.0/docs/resources/vpc_ipv4_cidr_block_association
+##############################################################################################################
+resource "aws_vpc_ipv4_cidr_block_association" "secondary_cidr" {
+  for_each = toset(var.secondary_cidr_block)
+  vpc_id     = aws_vpc.vpc.id
+  cidr_block = each.value
+}
 
+#############################################################################################################
+# Public Subnets
+# https://registry.terraform.io/providers/hashicorp/aws/6.44.0/docs/resources/subnet
+##############################################################################################################
+resource "aws_subnet" "public_subnets" {
+  for_each = {
+    for subnet in var.public_subnets : 
+    subnet.availability_zone => subnet
+  }
+
+  vpc_id                        = aws_vpc.vpc.id
+  cidr_block                    = each.value.cidr_block
+  availability_zone             = each.value.availability_zone
+
+  assign_ipv6_address_on_creation = var.enable_ipv6 && !var.use_ipam_pool ? true : null
+
+  tags = {
+    Name = "azodha-public-subnet-${var.environment}"
+  }
+}
